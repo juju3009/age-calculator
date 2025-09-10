@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6 text-center shadow p-3">
+         <img src="https://eduresultbd.com/wp-content/uploads/2023/04/age-calculator.png" alt="" height="300px" width="400px"></div>
+    <div class="col-md-6 shadow p-4 rounded">
+     
+          <h2 class="text-center mb-4">Advanced Age Calculator</h2>
+         
+          <form class="ageform">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input type="text" class="Name" id="exampleInputEmail1" placeholder="Enter your Name" aria-describedby="emailHelp">
+
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Date of Birth</label>
+    <input type="date" class="Age" placeholder="Enter your Age" id="exampleInputPassword1">
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Submit</button>
+</form>
+    <div id="result" class="mt-4 text-center fw-bold text-success"></div>
+    </div>
+  
+  </div>
+</div>
+ 
+
+<script>
+  document.querySelector(".ageform").addEventListener("submit", function (e) {
+    e.preventDefault(); // stop page refresh
+    calculateAge();
+  });
+
+  function calculateAge() {
+    let name = document.querySelector(".Name").value.trim();
+    let dobInput = document.querySelector(".Age").value;
+
+    if (!dobInput) {
+      document.getElementById("result").innerHTML =
+        " Please enter a valid date!";
+      return;
+    }
+
+    let dob = new Date(dobInput);
+    let today = new Date();
+
+    // --- Calculate Age ---
+    let ageYears = today.getFullYear() - dob.getFullYear();
+    let ageMonths = today.getMonth() - dob.getMonth();
+    let ageDays = today.getDate() - dob.getDate();
+
+    if (ageDays < 0) {
+      ageMonths--;
+      ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    }
+
+    if (ageMonths < 0) {
+      ageYears--;
+      ageMonths += 12;
+    }
+
+    // --- Calculate Next Birthday ---
+    let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+
+    // if birthday already passed this year, take next year
+    if (nextBday < today) {
+      nextBday.setFullYear(today.getFullYear() + 1);
+    }
+
+    let diffTime = nextBday - today;
+    let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    // convert days into months and days (approx.)
+    let monthsLeft = Math.floor(diffDays / 30);
+    let daysLeft = diffDays % 30;
+
+    // --- Show Result ---
+    document.getElementById("result").innerHTML = `
+       Hello <b>${name || "Friend"}</b>! <br><br>
+       Your Age: <b>${ageYears} years, ${ageMonths} months, ${ageDays} days</b><br>
+       Time Left for Next Birthday: <b>${monthsLeft} months, ${daysLeft} days</b>
+    `;
+  }
+</script>
+
+    
+</body>
+</html>
